@@ -1,0 +1,367 @@
+2_RESIDENTE:
+public class Residente {
+    public static void main(String[] args) {
+        Residente residente1 = new Residente();
+    }
+}
+
+2_Producto:
+public class Producto {
+    public static void main(String[] args) {
+        Producto producto1 = new Producto();
+    }
+}
+
+2_Pasajero:
+public class Pasajero {
+    public static void main(String[] args) {
+        Pasajero pasajero1 = new Pasajero();
+    }
+}
+
+2_Paciente:
+public class Paciente {
+    public static void main(String[] args) {
+        Paciente paciente1= new Paciente();
+    }
+}
+
+
+
+
+
+3:
+import java.util.Scanner;
+public class Mascota {
+    private String nombre, raza;
+    private int edad;
+    private float peso;
+    private String codigo;
+
+    public void setNombre(String nombre){
+        this.nombre=nombre;
+    }
+
+    public String getNombre(){
+        return nombre;
+    }
+
+    public void setRaza(String raza){
+        this.raza=raza;
+    }
+
+    public String getRaza(){
+        return raza;
+    }
+
+    public void setEdad(int edad){
+        this.edad=edad;
+    }
+
+    public int getEdad(){
+        return edad;
+    }
+
+    public void setPeso(float peso){
+        this.peso=peso;
+    }
+
+    public float getPeso(){
+        return peso;
+    }
+
+    public void setCodigo(String codigo){
+        this.codigo=codigo;
+    }
+
+    public String getCodigo(){
+        return codigo;
+    }
+
+    public void ImprimirDatos(){
+        System.out.println("Nombre: "+getNombre());
+        System.out.println("Raza: "+getRaza());
+        System.out.println("Edad: "+getEdad()+" Años");
+        System.out.println("Peso: "+getPeso()+" Kg");
+        System.out.println("Codigo: "+getCodigo());
+    }
+
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        Mascota mascota1 = new Mascota();
+
+        mascota1.setNombre("Juancito");
+        mascota1.setRaza("caniche toy");
+        mascota1.setEdad(4);
+        mascota1.setPeso(6.7f);
+        mascota1.setCodigo("PERRO_001");
+        mascota1.ImprimirDatos();
+
+
+
+    }
+
+}
+
+
+
+
+
+
+4:
+import java.util.Scanner;
+
+public class Cuenta {
+
+    private String cliente, numero_de_cuenta;
+    private double interes, saldo;
+
+
+    public Cuenta() {
+
+    }
+
+
+    public Cuenta(String cliente, String numero_de_cuenta, double interes, double saldo) {
+        this.cliente = cliente;
+        this.numero_de_cuenta = numero_de_cuenta;
+        this.interes = interes;
+        this.saldo = saldo;
+    }
+
+
+    public Cuenta(Cuenta otraCuenta) {
+        this.cliente = otraCuenta.cliente;
+        this.numero_de_cuenta = otraCuenta.numero_de_cuenta;
+        this.interes = otraCuenta.interes;
+        this.saldo = otraCuenta.saldo;
+    }
+
+    public void setCliente(String nombre) {
+        this.cliente = nombre;
+    }
+
+    public String getCliente() {
+        return this.cliente;
+    }
+
+    public void setNumeroDeCuenta(String numero) {
+        this.numero_de_cuenta = numero;
+    }
+
+    public String getNumeroDeCuenta() {
+        return this.numero_de_cuenta;
+    }
+
+    public void setInteres(double tipo) {
+        this.interes = tipo;
+    }
+
+    public double getInteres() {
+        return this.interes;
+    }
+
+    public void setSaldo(double importe) {
+        this.saldo = importe;
+    }
+
+    public double getSaldo() {
+        return this.saldo;
+    }
+
+    public boolean Ingreso(double ingreso) {
+        if (ingreso >= 0) {
+            saldo = saldo + ingreso;
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public boolean Reintegro(double reintegro) {
+        if (reintegro >= 0 && reintegro <= saldo) {
+            saldo = saldo - reintegro;
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public boolean Transferencia(Cuenta otraCuenta, double importe) {
+        if (saldo > 0 && importe <= saldo && importe > 0) {
+            this.saldo = saldo - importe;
+            otraCuenta.saldo = otraCuenta.saldo + importe;
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        String nombre, numero;
+        double tipo, importe;
+
+        // Se crea objeto cuenta1 sin parámetros
+        Cuenta cuenta1 = new Cuenta();
+
+        System.out.print("Nombre : ");
+        nombre = sc.nextLine();
+
+        System.out.print("Número de cuenta : ");
+        numero = sc.nextLine();
+
+        System.out.print("Tipo de interés : ");
+        tipo = sc.nextDouble();
+
+        System.out.print("Saldo : ");
+        importe = sc.nextDouble();
+
+        // Cargar datos en cuenta1
+        cuenta1.setCliente(nombre);
+        cuenta1.setNumeroDeCuenta(numero);
+        cuenta1.setInteres(tipo);
+        cuenta1.setSaldo(importe);
+
+        // Crear cuenta2 con datos fijos
+        Cuenta cuenta2 = new Cuenta("Juan Fernández Rubio","501558",1.75,300);
+
+        // Crear cuenta3 como copia de cuenta1
+        Cuenta cuenta3 = new Cuenta(cuenta1);
+
+        // Mostrar datos de cuenta1
+        System.out.println("\nDatos de la cuenta 1");
+        System.out.println("Nombre del titular: " + cuenta1.getCliente());
+        System.out.println("Número de cuenta: " + cuenta1.getNumeroDeCuenta());
+        System.out.println("Tipo de interés: " + cuenta1.getInteres());
+        System.out.println("Saldo: " + cuenta1.getSaldo());
+
+        // Ingreso
+        cuenta1.Ingreso(4000);
+
+        System.out.println("\nSaldo de cuenta1 después del ingreso:");
+        System.out.println("Saldo: " + cuenta1.getSaldo());
+
+        // Mostrar cuenta2
+        System.out.println("\nDatos de la cuenta 2");
+        System.out.println("Nombre del titular: " + cuenta2.getCliente());
+        System.out.println("Número de cuenta: " + cuenta2.getNumeroDeCuenta());
+        System.out.println("Tipo de interés: " + cuenta2.getInteres());
+        System.out.println("Saldo: " + cuenta2.getSaldo());
+
+        // Mostrar cuenta3
+        System.out.println("\nDatos de la cuenta 3");
+        System.out.println("Nombre del titular: " + cuenta3.getCliente());
+        System.out.println("Número de cuenta: " + cuenta3.getNumeroDeCuenta());
+        System.out.println("Tipo de interés: " + cuenta3.getInteres());
+        System.out.println("Saldo: " + cuenta3.getSaldo());
+
+        // Transferencia
+        if (cuenta3.Transferencia(cuenta2, 10)) {
+            System.out.println("Transferencia realizada");
+        } else {
+            System.out.println("No se ha podido realizar la transferencia");
+        }
+
+        // Mostrar saldos finales
+        System.out.println("\nSaldo de la cuenta 2: " + cuenta2.getSaldo());
+        System.out.println("Saldo de la cuenta 3: " + cuenta3.getSaldo());
+    }
+}
+
+
+5:
+import java.util.Scanner;
+public class Contador {
+    int cont;
+
+    public Contador() {
+
+    }
+
+    public Contador(int valor){
+        if(valor > 0){
+            this.cont = valor;
+        }else{
+            this.cont = 0;
+        }
+    }
+
+    public Contador(Contador otroContador){
+        this.cont = otroContador.cont;
+    }
+
+    public void setincrementar(){
+        cont++;
+    }
+
+    public int getincrementar(){
+        return this.cont;
+    }
+
+    public void setdecrementar(){
+        cont--;
+        if(cont < 0){
+            this.cont=0;
+        }
+    }
+
+    public int getdecrementar(){
+        return this.cont;
+    }
+
+    public int Mostrar(){
+        return this.cont;
+    }
+
+
+    public static void main(String[] args) {
+        int valor;
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Ingrese un valor para contador; ");
+        valor = sc.nextInt();
+        Contador reloj = new Contador(valor);
+
+        Contador reloj1 = new Contador(5);
+
+        Contador reloj3 = new Contador(reloj);
+
+        System.out.println("Valores");
+
+        System.out.println(reloj.Mostrar());
+        System.out.println(reloj1.Mostrar());
+        System.out.println(reloj3.Mostrar());
+
+        for(int i = 0; i<=3; i++){
+            reloj.setincrementar();
+        }
+
+        for(int i = 0; i<= 2; i++){
+            reloj1.setdecrementar();
+        }
+
+        for(int i = 0; i <=1; i++){
+            reloj3.setincrementar();
+        }
+
+        System.out.println("Valores");
+
+        System.out.println(reloj.Mostrar());
+        System.out.println(reloj1.Mostrar());
+        System.out.println(reloj3.Mostrar());
+
+        if(reloj.Mostrar() > reloj1.Mostrar() && reloj.Mostrar() > reloj3.Mostrar()){
+            System.out.println("Ganador: "+reloj.Mostrar());
+
+        }
+        else if(reloj1.Mostrar() > reloj3.Mostrar()){
+            System.out.println("Ganador: "+reloj1.Mostrar());
+        }
+        else{
+            System.out.println("Ganador: "+reloj3.Mostrar());
+        }
+    }
+}
